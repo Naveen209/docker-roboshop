@@ -6,13 +6,15 @@ volumes:
   redis:
   rabbitmq:
   mysql:
+
+
 services:
   mongodb:
     image: mongodb:v1
     container_name: mongodb
     volumes:
     - source: mongodb
-      dest: /data/db
+      target: /data/db
       type: volume
     networks:
     - roboshop
@@ -30,7 +32,7 @@ services:
     container_name: redis
     volumes:
     - source: redis
-      dest: /data
+      target: /data
       type: volume
     networks:
     - roboshop
@@ -61,7 +63,7 @@ services:
     container_name: mysql
     volumes:
     - source: mysql
-      dest: /var/lib/mysql
+      target: /var/lib/mysql
       type: volume
     networks:
     - roboshop
@@ -82,7 +84,7 @@ services:
     container_name: rabbitmq
     volumes:
     - source: rabbitmq
-      dest: /var/lib/rabbitmq
+      target: /var/lib/rabbitmq
       type: volume
     networks:
     - roboshop
