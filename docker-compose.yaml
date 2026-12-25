@@ -1,0 +1,12 @@
+networks:
+  roboshop:
+    driver: bridge
+volumes:
+  mongodb:
+  redis:
+  rabbitmq:
+  mysql:
+services:
+  mongodb:
+    image: mongodb
+    container_name: mongodb
