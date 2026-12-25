@@ -9,7 +9,7 @@ RUN mvn clean package -DskipTests
 #RUN
 FROM eclipse-temurin:8-jre-alpine
 WORKDIR /app
-COPY --from=builder /app/target/shipping.jar /app/shipping.jar
+COPY --from=builder /app/target/shipping-1.0.jar /app/shipping.jar
 EXPOSE 8080
 ENV DB_HOST="mysql" \
     CART_ENDPOINT="cart:8080"

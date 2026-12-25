@@ -8,5 +8,6 @@ volumes:
   mysql:
 services:
   mongodb:
-    image: mongodb
+    image: mongodb:v1
     container_name: mongodb
+    volumes: 
